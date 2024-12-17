@@ -49,9 +49,10 @@ namespace JsonRawNodeDataProvider
         private T[] GetAnyArray<T>(string key, object node, Func<object, T> convert)
         {
             var obj = ToDictionary(node)[key];
-            if (obj is T[])
+            
+            if (obj is T[] arr)
             {
-                return (T[])obj;
+                return arr;
             }
             
             var list = ToArray(obj);
