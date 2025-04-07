@@ -54,7 +54,12 @@ namespace JsonRawNodeDataProvider
             {
                 return arr;
             }
-            
+
+            if (obj is List<T>)
+            {
+                return ((List<T>)obj).ToArray();
+            }
+
             var list = ToArray(obj);
             var array = new T[list.Length];
             for (int i = 0; i < list.Length; i++)
@@ -70,6 +75,11 @@ namespace JsonRawNodeDataProvider
             if (node is T[])
             {
                 return (T[])node;
+            }
+
+            if (node is List<T>)
+            {
+                return ((List<T>)node).ToArray();
             }
             
             var list = ToArray(node);
